@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MUNTHAH ACADEMY - Learn Web Development, Graphic Design, Social Media Marketing & English Courses in Kotri">
+    <meta name="keywords" content="Munthah Academy, Kotri, Web Development, Graphic Design, Social Media Marketing, English Course">
+    <meta name="author" content="Munthah Academy">
+    <title>MUNTHAH ACADEMY - Learn, Grow, Succeed</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT
+        ============================================ */
+        :root {
+            /* Primary Colors - Orange Theme */
+            --primary-color: #f97316;
+            --primary-dark: #ea580c;
+            --primary-light: #fb923c;
+            --primary-gradient: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+            
+            /* Secondary Colors */
+            --secondary-color: #10b981;
+            --secondary-dark: #059669;
+            --secondary-light: #34d399;
+            
+            /* Neutral Colors */
+            --dark-color: #1e293b;
+            --text-color: #475569;
+            --text-light: #64748b;
+            --light-color: #f8fafc;
+            --white-color: #ffffff;
+            --border-color: #e2e8f0;
+            
+            /* Status Colors */
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --info-color: #3b82f6;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Font Sizes */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            
+            /* Spacing */
+            --section-padding: 100px 0;
+            --container-padding: 0 15px;
+        }
+
+        /* ============================================
+           CSS RESET & BASE STYLES
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--text-base);
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-color);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: var(--text-5xl); }
+        h2 { font-size: var(--text-4xl); }
+        h3 { font-size: var(--text-2xl); }
+        h4 { font-size: var(--text-xl); }
+        h5 { font-size: var(--text-lg); }
+        h6 { font-size: var(--text-base); }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+
+        /* ============================================
+           BUTTONS
+        ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            font-size: var(--text-base);
+            font-weight: 600;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: var(--white-color);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--white-color);
+            color: var(--primary-color);
+            border-color: var(--white-color);
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: var(--white-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: var(--white-color);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: translateY(-3px);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: var(--text-sm);
+        }
+
+        .btn-lg {
+            padding: 18px 40px;
+            font-size: var(--text-lg);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ============================================
+           SECTION HEADERS
+        ============================================ */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .section-subtitle::before,
+        .section-subtitle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .section-subtitle::before { left: -20px; }
+        .section-subtitle::after { right: -20px; }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            color: var(--text-light);
+            font-size: var(--text-lg);
+            margin-bottom: 0;
+        }
+
+        .section-footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ============================================
+           HEADER STYLES
+        ============================================ */
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--dark-color);
+            padding: 10px 0;
+            font-size: var(--text-sm);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 25px;
+        }
+
+        .top-bar-left span {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .top-bar-left span a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .top-bar-left span a:hover {
+            color: var(--primary-light);
+        }
+
+        .top-bar-left i {
+            color: var(--primary-light);
+            margin-right: 8px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-bar-right a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: var(--text-lg);
+        }
+
+        .top-bar-right a:hover {
+            color: var(--primary-light);
+        }
+
+        .top-bar-right .btn-login,
+        .top-bar-right .btn-register {
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: var(--text-sm);
+        }
+
+        .top-bar-right .btn-login {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .top-bar-right .btn-register {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-color);
+            font-size: 24px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .brand-name {
+            font-size: var(--text-xl);
+            font-weight: 800;
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        .logo-text .brand-tagline {
+            font-size: var(--text-xs);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-menu > li {
+            position: relative;
+        }
+
+        .nav-menu > li > a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            color: var(--dark-color);
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-menu > li > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu > li:hover > a::after,
+        .nav-menu > li.active > a::after {
+            width: 100%;
+        }
+
+        .nav-menu > li:hover > a,
+        .nav-menu > li.active > a {
+            color: var(--primary-color);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--white-color);
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius);
+            padding: 15px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 25px;
+            color: var(--text-color);
+            font-size: var(--text-sm);
+        }
+
+        .dropdown-menu li a:hover {
+            background: var(--light-color);
+            color: var(--primary-color);
+            padding-left: 30px;
+        }
+
+        /* Nav Actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-actions .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #25d366;
+            color: var(--white-color);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--text-sm);
+        }
+
+        .nav-actions .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .menu-toggle .hamburger,
+        .menu-toggle .hamburger::before,
+        .menu-toggle .hamburger::after {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-color);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle .hamburger {
+            position: relative;
+        }
+
+        .menu-toggle .hamburger::before,
+        .menu-toggle .hamburger::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+
+        .menu-toggle .hamburger::before { top: -8px; }
+        .menu-toggle .hamburger::after { bottom: -8px; }
+
+        /* Scrolled Header */
+        #header.scrolled .top-bar {
+            display: none;
+        }
+
+        #header.scrolled .navbar {
+            padding: 10px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            margin-top: 120px;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: relative;
+            width: 100%;
+        }
+
+        .slide {
+            position: relative;
+            min-height: calc(100vh - 120px);
+            background-size: cover;
+            background-position: center;
+            display: none;
+            align-items: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(249, 115, 22, 0.7) 100%);
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            color: var(--white-color);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-content h1 {
+            color: var(--white-color);
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 .highlight {
+            color: #fbbf24;
+        }
+
+        .hero-content p {
+            font-size: var(--text-xl);
+            opacity: 0.9;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Slider Controls */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white-color);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xl);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .slider-btn.prev { left: 30px; }
+        .slider-btn.next { right: 30px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dots .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dots .dot.active,
+        .slider-dots .dot:hover {
+            background: var(--white-color);
+            transform: scale(1.2);
+        }
+
+        /* ============================================
+           FLOATING WHATSAPP BUTTON
+        ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            color: var(--white-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 998;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #128c7e;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ============================================
+           STATS SECTION
+        ============================================ */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--primary-gradient);
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stat-item i {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white-color);
+            color: var(--primary-color);
+            font-size: 28px;
+            border-radius: var(--radius);
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            color: var(--white-color);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--text-sm);
+        }
+
+        /* ============================================
+           ABOUT SECTION
+        ============================================ */
+        .about-section {
+            padding: var(--section-padding);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--primary-gradient);
+            color: var(--white-color);
+            padding: 25px 35px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .experience-badge .years {
+            display: block;
+            font-size: var(--text-4xl);
+            font-weight: 800;
+        }
+
+        .experience-badge .text {
+            font-size: var(--text-sm);
+            opacity: 0.9;
+        }
+
+        .about-content h3 {
+            font-size: var(--text-3xl);
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .feature-item i {
+            color: var(--success-color);
+            font-size: var(--text-2xl);
+            margin-top: 3px;
+        }
+
+        .feature-item h4 {
+            font-size: var(--text-lg);
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: var(--text-sm);
+        }
+
+        /* ============================================
+           COURSES SECTION (4 Main Courses)
+        ============================================ */
+        .courses-section {
+            padding: var(--section-padding);
+            background: var(--light-color);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: var(--white-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .course-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .course-badge.popular {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .course-badge.new {
+            background: var(--success-color);
+            color: var(--white-color);
+        }
+
+        .course-icon {
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            width: 70px;
+            height: 70px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--white-color);
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--white-color);
+        }
+
+        .course-content {
+            padding: 40px 30px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-title {
+            font-size: var(--text-2xl);
+            margin-bottom: 15px;
+        }
+
+        .course-title a:hover {
+            color: var(--primary-color);
+        }
+
+        .course-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .course-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .course-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: var(--text-sm);
+            color: var(--text-color);
+        }
+
+        .course-features li i {
+            color: var(--success-color);
+            font-size: var(--text-xs);
+        }
+
+        .course-footer {
+            display: flex;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .course-footer .btn {
+            flex: 1;
+        }
+
+        /* ============================================
+           WHY CHOOSE US SECTION
+        ============================================ */
+        .why-us-section {
+            padding: var(--section-padding);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .why-us-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--white-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .why-us-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .why-us-card .icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            font-size: 36px;
+            color: var(--white-color);
+        }
+
+        .why-us-card h3 {
+            font-size: var(--text-xl);
+            margin-bottom: 15px;
+        }
+
+        .why-us-card p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* ============================================
+           HOW IT WORKS SECTION
+        ============================================ */
+        .how-it-works-section {
+            padding: var(--section-padding);
+            background: var(--primary-gradient);
+            color: var(--white-color);
+        }
+
+        .how-it-works-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .how-it-works-section .section-subtitle::before,
+        .how-it-works-section .section-subtitle::after {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .how-it-works-section .section-title {
+            color: var(--white-color);
+        }
+
+        .how-it-works-section .section-title .highlight {
+            color: #fbbf24;
+        }
+
+        .steps-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 35px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            max-width: 280px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fbbf24;
+            color: var(--dark-color);
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: var(--text-lg);
+        }
+
+        .step-icon {
+            width: 90px;
+            height: 90px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 36px;
+        }
+
+        .step-card h3 {
+            color: var(--white-color);
+            margin-bottom: 15px;
+        }
+
+        .step-card p {
+            opacity: 0.9;
+            font-size: var(--text-sm);
+            margin: 0;
+        }
+
+        .step-connector {
+            font-size: var(--text-3xl);
+            opacity: 0.5;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+        ============================================ */
+        .testimonials-section {
+            padding: var(--section-padding);
+            background: var(--light-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white-color);
+            padding: 35px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 80px;
+            color: var(--primary-color);
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-rating {
+            color: #fbbf24;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-rating i {
+            margin-right: 3px;
+        }
+
+        .testimonial-card blockquote {
+            margin-bottom: 25px;
+        }
+
+        .testimonial-card blockquote p {
+            font-style: italic;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .testimonial-author h4 {
+            font-size: var(--text-lg);
+            margin-bottom: 3px;
+        }
+
+        .testimonial-author span {
+            color: var(--primary-color);
+            font-size: var(--text-sm);
+        }
+
+        /* ============================================
+           CTA / CONTACT SECTION
+        ============================================ */
+        .cta-section {
+            padding: var(--section-padding);
+            background: var(--dark-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+            opacity: 0.1;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            color: var(--white-color);
+            font-size: var(--text-4xl);
+            margin-bottom: 20px;
+        }
+
+        .cta-content h2 .highlight {
+            color: var(--primary-color);
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: var(--text-lg);
+            margin-bottom: 30px;
+        }
+
+        .contact-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-card .icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            border-radius: var(--radius);
+            font-size: var(--text-xl);
+            color: var(--white-color);
+            flex-shrink: 0;
+        }
+
+        .contact-card h4 {
+            color: var(--white-color);
+            font-size: var(--text-base);
+            margin-bottom: 5px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+            font-size: var(--text-sm);
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Contact Form */
+        .cta-form {
+            background: var(--white-color);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cta-form h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: var(--text-2xl);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: var(--text-base);
+            transition: var(--transition);
+            background: var(--white-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ============================================
+           FAQ SECTION
+        ============================================ */
+        .faq-section {
+            padding: var(--section-padding);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white-color);
+            margin-bottom: 15px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--dark-color);
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--primary-color);
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary-color);
+        }
+
+        .faq-item.active .faq-question {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+            color: var(--white-color);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            padding: 20px 25px;
+            color: var(--text-color);
+            margin: 0;
+            background: var(--light-color);
+        }
+
+        /* ============================================
+           MAP SECTION
+        ============================================ */
+        .map-section {
+            padding: 0;
+        }
+
+        .map-container {
+            position: relative;
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50px;
+            transform: translateY(-50%);
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            max-width: 350px;
+        }
+
+        .map-overlay h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-overlay h3 i {
+            color: var(--primary-color);
+        }
+
+        .map-overlay p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header id="header">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <span>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:03701000477">0370-1000477</a>
+                    </span>
+                    <span>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:03033017966">0303-3017966</a>
+                    </span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Khanzada Colony, Street No. 10, Kotri
+                    </span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="https://facebook.com/munthahacademy" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/munthahacademy" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/923033017966" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="btn-login">Login</a>
+                    <a href="#contact" class="btn-register">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand-name">MUNTHAH ACADEMY</span>
+                        <span class="brand-tagline">Learn • Grow • Succeed</span>
+                    </div>
+                </a>
+
+                <button class="menu-toggle" aria-label="Toggle Menu">
+                    <span class="hamburger"></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li class="active"><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#courses">Courses <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#web-development">Web Development</a></li>
+                            <li><a href="#graphic-design">Graphic Design</a></li>
+                            <li><a href="#social-media">Social Media Marketing</a></li>
+                            <li><a href="#english">English Course</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="https://wa.me/923033017966" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Chat Now
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section id="home" class="hero-section">
+            <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920');">
+                    <div class="container">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">Welcome to Munthah Academy</span>
+                            <h1>Build Your <span class="highlight">Future</span> With Us</h1>
+                            <p>Learn Web Development, Graphic Design, Social Media Marketing & English from expert instructors in Kotri. Start your journey to success today!</p>
+                            <div class="hero-buttons">
+                                <a href="#courses" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-book-open"></i> Explore Courses
+                                </a>
+                                <a href="https://wa.me/923033017966" class="btn btn-whatsapp btn-lg" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Contact on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920');">
+                    <div class="container">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">Professional Training</span>
+                            <h1>Master <span class="highlight">Digital Skills</span> Today</h1>
+                            <p>Get hands-on training in the most in-demand skills. Our courses are designed to help you succeed in the modern digital world.</p>
+                            <div class="hero-buttons">
+                                <a href="#contact" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus"></i> Enroll Now
+                                </a>
+                                <a href="tel:03033017966" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-phone"></i> Call Us
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920');">
+                    <div class="container">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">100% Practical Training</span>
+                            <h1>Learn <span class="highlight">English</span> With Confidence</h1>
+                            <p>Improve your English speaking, writing and communication skills with our comprehensive English course. Perfect for students and professionals.</p>
+                            <div class="hero-buttons">
+                                <a href="#english" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-language"></i> Learn English
+                                </a>
+                                <a href="#about" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-info-circle"></i> Learn More
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <button class="slider-btn prev" aria-label="Previous Slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" aria-label="Next Slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <!-- ===== STATS SECTION ===== -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Students Trained</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-book-open"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Professional Courses</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Expert Instructors</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Student Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600" alt="Munthah Academy Kotri">
+                        <div class="experience-badge">
+                            <span class="years">5+</span>
+                            <span class="text">Years of Excellence</span>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <span class="section-subtitle">About Us</span>
+                        <h2 class="section-title" style="text-align: left;">Welcome to <span class="highlight">MUNTHAH ACADEMY</span></h2>
+                        <p>MUNTHAH ACADEMY is the leading professional training institute in Kotri, dedicated to providing quality education in modern digital skills. Located in Khanzada Colony, Street No. 10, we offer comprehensive courses designed to prepare students for successful careers.</p>
+                        <p>Our experienced instructors provide hands-on training in Web Development, Graphic Design, Social Media Marketing, and English language courses. We believe in practical learning that helps students gain real-world skills.</p>
+
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Experienced Instructors</h4>
+                                    <p>Learn from industry professionals with years of experience.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Practical Training</h4>
+                                    <p>100% hands-on learning with real projects and assignments.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Affordable Fees</h4>
+                                    <p>Quality education at affordable prices for everyone.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Certificate on Completion</h4>
+                                    <p>Earn recognized certificate after completing the course.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-buttons">
+                            <a href="#courses" class="btn btn-primary">View Courses</a>
+                            <a href="https://wa.me/923033017966" class="btn btn-whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COURSES SECTION ===== -->
+        <section id="courses" class="courses-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Our Courses</span>
+                    <h2 class="section-title">Professional <span class="highlight">Training Programs</span></h2>
+                    <p class="section-description">Choose from our specialized courses designed to help you build a successful career in the digital world.</p>
+                </div>
+
+                <div class="courses-grid">
+                    <!-- Course 1: Web Development -->
+                    <article id="web-development" class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600" alt="Web Development Course">
+                            <span class="course-badge popular">Most Popular</span>
+                            <div class="course-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="#">Web Development</a>
+                            </h3>
+                            <p class="course-description">Learn to build modern, responsive websites from scratch. Master HTML, CSS, JavaScript, and more. Perfect for beginners who want to start a career in web development.</p>
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> HTML5 & CSS3</li>
+                                <li><i class="fas fa-check"></i> JavaScript</li>
+                                <li><i class="fas fa-check"></i> Responsive Design</li>
+                                <li><i class="fas fa-check"></i> Bootstrap/Tailwind</li>
+                                <li><i class="fas fa-check"></i> Real Projects</li>
+                                <li><i class="fas fa-check"></i> Portfolio Building</li>
+                            </ul>
+                            <div class="course-footer">
+                                <a href="https://wa.me/923033017966?text=Hi, I'm interested in the Web Development course at Munthah Academy." class="btn btn-primary" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Enroll Now
+                                </a>
+                                <a href="tel:03033017966" class="btn btn-outline">
+                                    <i class="fas fa-phone"></i> Call Us
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Course 2: Graphic Design -->
+                    <article id="graphic-design" class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600" alt="Graphic Design Course">
+                            <span class="course-badge new">High Demand</span>
+                            <div class="course-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="#">Graphic Design</a>
+                            </h3>
+                            <p class="course-description">Become a professional graphic designer. Learn Adobe Photoshop, Illustrator, and Canva to create stunning logos, social media posts, banners, and marketing materials.</p>
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Adobe Photoshop</li>
+                                <li><i class="fas fa-check"></i> Adobe Illustrator</li>
+                                <li><i class="fas fa-check"></i> Canva Pro</li>
+                                <li><i class="fas fa-check"></i> Logo Design</li>
+                                <li><i class="fas fa-check"></i> Social Media Design</li>
+                                <li><i class="fas fa-check"></i> Brand Identity</li>
+                            </ul>
+                            <div class="course-footer">
+                                <a href="https://wa.me/923033017966?text=Hi, I'm interested in the Graphic Design course at Munthah Academy." class="btn btn-primary" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Enroll Now
+                                </a>
+                                <a href="tel:03033017966" class="btn btn-outline">
+                                    <i class="fas fa-phone"></i> Call Us
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Course 3: Social Media Marketing -->
+                    <article id="social-media" class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600" alt="Social Media Marketing Course">
+                            <span class="course-badge popular">Trending</span>
+                            <div class="course-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="#">Social Media Marketing</a>
+                            </h3>
+                            <p class="course-description">Master the art of digital marketing. Learn how to grow businesses on Facebook, Instagram, YouTube, and other platforms. Start your career in digital marketing today!</p>
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Facebook Marketing</li>
+                                <li><i class="fas fa-check"></i> Instagram Growth</li>
+                                <li><i class="fas fa-check"></i> Content Strategy</li>
+                                <li><i class="fas fa-check"></i> Paid Advertising</li>
+                                <li><i class="fas fa-check"></i> Analytics & Insights</li>
+                                <li><i class="fas fa-check"></i> Brand Building</li>
+                            </ul>
+                            <div class="course-footer">
+                                <a href="https://wa.me/923033017966?text=Hi, I'm interested in the Social Media Marketing course at Munthah Academy." class="btn btn-primary" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Enroll Now
+                                </a>
+                                <a href="tel:03033017966" class="btn btn-outline">
+                                    <i class="fas fa-phone"></i> Call Us
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Course 4: English Course -->
+                    <article id="english" class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="English Course">
+                            <span class="course-badge new">New Batch</span>
+                            <div class="course-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="#">English Course</a>
+                            </h3>
+                            <p class="course-description">Improve your English speaking, writing, and communication skills. Our comprehensive English course is perfect for students, job seekers, and professionals who want to excel.</p>
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Speaking Skills</li>
+                                <li><i class="fas fa-check"></i> Grammar & Writing</li>
+                                <li><i class="fas fa-check"></i> Vocabulary Building</li>
+                                <li><i class="fas fa-check"></i> Communication Skills</li>
+                                <li><i class="fas fa-check"></i> Interview Preparation</li>
+                                <li><i class="fas fa-check"></i> Confidence Building</li>
+                            </ul>
+                            <div class="course-footer">
+                                <a href="https://wa.me/923033017966?text=Hi, I'm interested in the English Course at Munthah Academy." class="btn btn-primary" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Enroll Now
+                                </a>
+                                <a href="tel:03033017966" class="btn btn-outline">
+                                    <i class="fas fa-phone"></i> Call Us
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHY CHOOSE US SECTION ===== -->
+        <section class="why-us-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Why Choose Us</span>
+                    <h2 class="section-title">Why <span class="highlight">MUNTHAH ACADEMY?</span></h2>
+                    <p class="section-description">We are committed to providing quality education that transforms lives and builds successful careers.</p>
+                </div>
+
+                <div class="why-us-grid">
+                    <div class="why-us-card">
+                        <div class="icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn from experienced professionals who have real-world industry experience and passion for teaching.</p>
+                    </div>
+
+                    <div class="why-us-card">
+                        <div class="icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Practical Training</h3>
+                        <p>100% hands-on learning approach with real projects. No boring theory-only classes.</p>
+                    </div>
+
+                    <div class="why-us-card">
+                        <div class="icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Small Batch Size</h3>
+                        <p>Limited students per batch ensures personalized attention and better learning outcomes.</p>
+                    </div>
+
+                    <div class="why-us-card">
+                        <div class="icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Certification</h3>
+                        <p>Earn a professional certificate upon successful completion of your course.</p>
+                    </div>
+
+                    <div class="why-us-card">
+                        <div class="icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Affordable Fees</h3>
+                        <p>Quality education at affordable prices. Flexible payment plans available.</p>
+                    </d>
